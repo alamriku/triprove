@@ -1,0 +1,12 @@
+---
+import { rosettePath } from '../lib/guilloche';
+interface Props { id: string; petals: number; depth: number; class?: string }
+const { id, petals, depth, class: className } = Astro.props;
+const copies = 7;
+const turns = Array.from({ length: copies }, (_, i) => (360 / petals / copies) * i);
+const rings = [1, 0.66, 0.36];
+---
+<svg class={className} viewBox="-102 -102 204 204" fill="none" stroke="currentColor" aria-hidden="true">
+  <defs><path id={id} d={rosettePath(petals, depth)} vector-effect="non-scaling-stroke" /></defs>
+  {rings.map((s) => turns.map((a) => <use href={`#${id}`} transform={`rotate(${a.toFixed(2)}) scale(${s})`} stroke-width="0.7" />))}
+</svg>

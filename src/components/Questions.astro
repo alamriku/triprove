@@ -1,0 +1,27 @@
+---
+const items = [
+  ['Can you guarantee my visa?', 'আপনারা কি ভিসার নিশ্চয়তা দেন?', 'No, and be careful with anyone who says they can. The embassy decides. We make sure your file is complete and accurate, and we tell you early if we see a weak point.'],
+  ['Can I use you for only one thing?', 'শুধু একটি সেবা নেওয়া যাবে?', 'Yes. You can come to us for just a visa, a ticket or a hotel room.'],
+  ['Should I buy my ticket before the visa is approved?', 'ভিসা হওয়ার আগে টিকিট কাটা উচিত?', 'Usually a reservation is enough for the application. We advise paying for the ticket after approval unless the embassy asks for a paid one.'],
+  ['What happens if my visa is refused?', 'ভিসা না হলে কী হবে?', 'We read the refusal reason with you and say honestly whether it is worth applying again, and what would need to change first.'],
+  ['When should I start?', 'কখন শুরু করা উচিত?', 'As early as you can. Processing times and appointment waits change by country and season, so ask us for the current ones before you fix your dates.'],
+];
+---
+<section id="questions" class="band qa" aria-labelledby="qa-title">
+  <h2 id="qa-title">Questions people ask first</h2>
+  <div>
+    {items.map(([q, bn, a]) => <details><summary><span>{q}<span lang="bn">{bn}</span></span></summary><p>{a}</p></details>)}
+  </div>
+</section>
+<style>
+  .qa { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); padding-top: 0; }
+  details { border-top: 1px solid #C9D6D0; }
+  details:last-child { border-bottom: 1px solid #C9D6D0; }
+  summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font-size: 1.25rem; font-weight: 700; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary [lang='bn'] { display: block; font-size: 1.1rem; font-weight: 500; }
+  summary::after { content: '+'; font-size: 1.6rem; line-height: 1; color: var(--violet); }
+  details[open] summary::after { content: '−'; }
+  details p { padding-bottom: 1.4rem; max-width: 40rem; }
+  @media (max-width: 820px) { .qa { grid-template-columns: 1fr; } }
+</style>

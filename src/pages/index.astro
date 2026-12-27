@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/anek-bangla/wght.css';
+import '@fontsource/b612-mono/latin-400.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import Checklist from '../components/Checklist.astro';
+import Trips from '../components/Trips.astro';
+import Questions from '../components/Questions.astro';
+import Enquiry from '../components/Enquiry.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Triprove: visa processing, tickets, hotels and tour packages';
+const description = 'One team for your visa application, air tickets, hotel booking and tour package. ভিসা, টিকিট, হোটেল আর ট্যুর, সব এক জায়গায়।';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07513F" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {Astro.site && (
+      <>
+        <link rel="canonical" href={Astro.site.href} />
+        <meta property="og:url" content={Astro.site.href} />
+        <meta property="og:image" content={new URL('/og.jpg', Astro.site).href} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="top"><Header /></div>
+    <main id="main">
+      <div class="top"><Hero /></div>
+      <Services />
+      <Process />
+      <Checklist />
+      <Trips />
+      <Questions />
+      <Enquiry />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,22 @@
+---
+import { business } from '../config';
+---
+<header>
+  <a class="logo" href="#top">{business.name}</a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#visa">Visa process</a>
+    <a href="#trips">Tour packages</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn btn-gold" href="#enquire">Plan my trip</a>
+</header>
+<style>
+  header { display: flex; align-items: center; gap: 2rem; padding: 1rem var(--gutter); color: #fff; }
+  .logo { font-size: 1.5rem; font-weight: 850; letter-spacing: -.03em; text-decoration: none; margin-right: auto; }
+  nav { display: flex; gap: 1.75rem; }
+  nav a { text-decoration: none; padding: .5rem 0; }
+  nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .btn { padding: .65rem 1.1rem; }
+  @media (max-width: 820px) { nav { display: none; } }
+</style>

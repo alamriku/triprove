@@ -1,0 +1,33 @@
+---
+const steps = [
+  ['Tell us about the trip', 'ট্রিপের কথা বলুন', 'Where, when, who is going and which passports you hold. We reply with the visa type and what it will take.'],
+  ['Collect your documents', 'কাগজপত্র গুছিয়ে নিন', 'You get a checklist written for your situation. Send photos or scans, and we tell you what is missing or needs redoing.'],
+  ['Check and apply', 'যাচাই করে আবেদন', 'We complete the form with you, review the whole file, then book the appointment or submit online.'],
+  ['Wait for the decision', 'সিদ্ধান্তের অপেক্ষা', 'We follow the application and pass on any question from the embassy the day we hear it.'],
+  ['Travel', 'যাত্রা শুরু', 'Tickets and hotel are confirmed, and your documents arrive in one folder with a number to call while you are away.'],
+];
+---
+<section id="visa" class="band process" aria-labelledby="visa-title">
+  <div class="side">
+    <h2 id="visa-title">How your visa gets done</h2>
+    <p>The embassy always makes the final decision, and no agent can promise a visa. Our job is to send a file that is complete, honest and easy to approve.</p>
+    <p lang="bn">ভিসার চূড়ান্ত সিদ্ধান্ত সবসময় দূতাবাসের। আমাদের কাজ আপনার ফাইলটি সম্পূর্ণ ও নির্ভুল করা।</p>
+  </div>
+  <ol>
+    {steps.map(([title, bangla, text], i) => (
+      <li><span class="n" aria-hidden="true">{i + 1}</span><div><h3>{title} <span lang="bn">{bangla}</span></h3><p>{text}</p></div></li>
+    ))}
+  </ol>
+</section>
+<style>
+  .process { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem); padding-top: 0; }
+  .side { position: sticky; top: 3rem; align-self: start; }
+  .side p { margin-top: 1.25rem; max-width: 28rem; font-size: 1.1rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 5.5rem 1fr; align-items: start; padding-bottom: 2.75rem; }
+  li:last-child { padding-bottom: 0; }
+  .n { font-size: 4.25rem; font-weight: 900; line-height: .85; letter-spacing: -.05em; color: var(--violet); }
+  h3 { font-size: 1.5rem; }
+  li p { margin-top: .4rem; max-width: 34rem; }
+  @media (max-width: 820px) { .process { grid-template-columns: 1fr; } .side { position: static; } li { grid-template-columns: 3.75rem 1fr; } .n { font-size: 3rem; } }
+</style>

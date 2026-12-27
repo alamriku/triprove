@@ -1,0 +1,26 @@
+---
+import type { StampShape } from '../data/destinations';
+interface Props { shape: StampShape; place: string }
+const { shape, place } = Astro.props;
+const outlines: Record<StampShape, string> = {
+  circle: 'M100 8a92 92 0 1 0 .01 0Z',
+  hexagon: 'M52 18H148L196 100L148 182H52L4 100Z',
+  ticket: 'M6 36H194V164H6Z',
+  oval: 'M100 26C154 26 196 58 196 100S154 174 100 174S4 142 4 100S46 26 100 26Z',
+  octagon: 'M58 10H142L190 58V142L142 190H58L10 142V58Z',
+  arch: 'M14 188V96C14 44 58 22 100 6C142 22 186 44 186 96V188Z',
+};
+const d = outlines[shape];
+---
+<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+  <g fill="none" stroke="currentColor">
+    <path d={d} stroke-width="6" />
+    <path d={d} stroke-width="2" transform="translate(100 100) scale(.88) translate(-100 -100)" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="100" y="72" font-size="15" font-weight="600">Triprove</text>
+    <text x="100" y="111" font-size="28" font-weight="900" textLength="146" lengthAdjust="spacingAndGlyphs">APPROVED</text>
+    <text x="100" y="138" font-size="15" font-weight="600">{place}</text>
+  </g>
+  <path d="M34 83H166M34 119H166" stroke="currentColor" stroke-width="2" />
+</svg>

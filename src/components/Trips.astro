@@ -1,0 +1,44 @@
+---
+import { destinations } from '../data/destinations';
+import Rosette from './Rosette.astro';
+---
+<section id="trips" class="band" aria-labelledby="trips-title">
+  <div class="intro">
+    <h2 id="trips-title">Routes to start from</h2>
+    <p>Each one includes visa help, tickets, hotel and a day plan. Change the length, the hotel or the whole order.</p>
+    <p lang="bn">পছন্দের রুট দিয়ে শুরু করুন। দিন, হোটেল, সবই বদলানো যাবে।</p>
+  </div>
+  <ul>
+    {destinations.map((d) => (
+      <li style={`--ink:${d.ink}`}>
+        <Rosette id={`trip-${d.id}`} petals={d.petals} depth={d.depth} class="trip-rosette" />
+        <div class="name"><h3>{d.route}</h3><p>{d.country}, {d.days} days</p></div>
+        <p class="note">{d.note}</p>
+        <a class="btn btn-line" href="#enquire" data-trip={d.id} aria-label={`Ask about ${d.route}`}>Ask about this trip</a>
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-trip]').forEach((link) =>
+    link.addEventListener('click', () => {
+      const select = document.querySelector<HTMLSelectElement>('#f-destination');
+      if (select) select.value = link.dataset.trip!;
+    }),
+  );
+</script>
+<style>
+  .intro { max-width: 46rem; margin-bottom: 2.5rem; }
+  .intro p { font-size: 1.2rem; margin-top: 1rem; }
+  .intro p + p { margin-top: .25rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 6rem 5fr 4fr auto; gap: 2rem; align-items: center; padding: 1.4rem 0; border-top: 1px solid #C9D6D0; }
+  li :global(.trip-rosette) { width: 6rem; color: var(--ink); }
+  h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); color: var(--ink); }
+  .name p { margin-top: .25rem; }
+  @media (max-width: 1000px) {
+    li { grid-template-columns: 4.5rem 1fr; gap: .75rem 1.25rem; }
+    li :global(.trip-rosette) { width: 4.5rem; }
+    .note, .btn { grid-column: 2; justify-self: start; }
+  }
+</style>
