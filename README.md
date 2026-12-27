@@ -14,12 +14,13 @@ npm run build    # writes dist/
 - `src/data/destinations.ts`: day counts, hotel areas and visa types are examples. Check them against what you sell and the current visa rules.
 - Read the copy in `src/components/` and confirm you can keep each promise it makes.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare
 
-1. Push this folder to a GitHub repository.
-2. In Cloudflare, create a Pages project connected to that repository.
-3. Framework preset: Astro. Build command: `npm run build`. Output directory: `dist`.
-4. Add the environment variable `SITE_URL` with your full domain, such as `https://yourdomain.com`. This turns on canonical and social-sharing tags.
-5. After the first deploy, open Custom domains in the Pages project and add your domain. If its DNS is already on Cloudflare, the record is added for you after you confirm.
+The Cloudflare project is a Worker that serves static files. `wrangler.jsonc` tells it to upload `dist/`.
 
-Node is pinned in `.nvmrc`, which Cloudflare Pages reads.
+1. Push to the connected GitHub repository. Each push to `main` builds and deploys.
+2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+3. In the project's build settings, add the build variable `SITE_URL` with your full domain, such as `https://yourdomain.com`. This turns on canonical and social-sharing tags. Redeploy after adding it.
+4. After the first deploy, add your domain to the project as a custom domain. The domain's DNS must be on Cloudflare.
+
+Node is pinned in `.nvmrc`, which the Cloudflare build reads.
