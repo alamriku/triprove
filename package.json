@@ -9,9 +9,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/anek-bangla": "^6.0.0",
-    "@fontsource-variable/inter": "^6.0.1",
     "@fontsource/b612-mono": "^6.0.0",
+    "@fontsource/hind-siliguri": "^6.0.0",
     "astro": "^7.5.3"
   }
 }

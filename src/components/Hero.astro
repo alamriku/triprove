@@ -10,17 +10,20 @@ const mrz = (d: (typeof destinations)[number]) => {
   return `P<TRIPROVE<<VISA<TICKETS<HOTEL<TOUR<<${ascii}<<${d.airport}<${d.days}<DAYS`.padEnd(110, '<');
 };
 ---
-<section class="passport" aria-labelledby="hero-title">
+<section class="passport" style={`--pick:${destinations[0].ink}`} aria-labelledby="hero-title">
   <div class="page page-id">
+    <div class="glow"></div>
     <Waves id="w-pink" />
+    <Rosette id="hero-back" petals={16} depth={0.4} class="back-rosette" />
     <h1 id="hero-title">Your trip, approved.</h1>
     <p class="bn-line" lang="bn">ভিসা, টিকিট, হোটেল আর ট্যুর, সব এক জায়গায়।</p>
-    <p class="lede">We handle your visa application, book your tickets and hotel, and plan the tour. You deal with one team from first form to flight home.</p>
+    <p class="lede">We handle the visa application, book the tickets and hotel, and plan the tour. One team, from first form to flight home.</p>
+    <div class="ask glass">
     <fieldset>
       <legend>Where do you want to go? <span lang="bn">কোথায় যেতে চান?</span></legend>
       <div class="choices">
         {destinations.map((d, i) => (
-          <label><input type="radio" name="hero-destination" value={d.id} data-mrz={mrz(d)} checked={i === 0} /><span>{d.choice}</span></label>
+          <label><input type="radio" name="hero-destination" value={d.id} data-ink={d.ink} data-mrz={mrz(d)} checked={i === 0} /><span>{d.choice}</span></label>
         ))}
       </div>
     </fieldset>
@@ -28,13 +31,16 @@ const mrz = (d: (typeof destinations)[number]) => {
       <a class="btn btn-ink" href="#enquire">Plan my trip</a>
       {whatsappLink && <a class="btn btn-wa" href={whatsappLink} lang="bn">WhatsApp-এ কথা বলুন</a>}
     </div>
+    </div>
   </div>
 
   <div class="page page-visa">
+    <div class="glow"></div>
     <Waves id="w-mint" />
+    <Rosette id="hero-back-visa" petals={11} depth={0.45} class="back-rosette" />
     {destinations.map((d, i) => (
       <div class="papers" data-papers={d.id} hidden={i !== 0} style={`--ink:${d.ink}`}>
-        <article class="visa" aria-label={`Example trip to ${d.country}`}>
+        <article class="visa glass" aria-label={`Example trip to ${d.country}`}>
           <Rosette id={`hero-${d.id}`} petals={d.petals} depth={d.depth} class="visa-rosette" />
           <header><strong>{d.country}</strong><span>Specimen</span></header>
           <dl>
@@ -59,12 +65,14 @@ const mrz = (d: (typeof destinations)[number]) => {
 <script>
   const radios = document.querySelectorAll<HTMLInputElement>('input[name="hero-destination"]');
   const papers = document.querySelectorAll<HTMLElement>('[data-papers]');
+  const passport = document.querySelector<HTMLElement>('.passport')!;
   const line = document.querySelector<HTMLElement>('[data-mrz-line]')!;
   const select = document.querySelector<HTMLSelectElement>('#f-destination');
 
   function show(radio: HTMLInputElement) {
     papers.forEach((p) => (p.hidden = p.dataset.papers !== radio.value));
     line.textContent = radio.dataset.mrz ?? '';
+    passport.style.setProperty('--pick', radio.dataset.ink ?? '');
   }
   radios.forEach((r) =>
     r.addEventListener('change', () => {
@@ -84,33 +92,39 @@ const mrz = (d: (typeof destinations)[number]) => {
   .page-id :global(.waves) { color: #EDB9C6; }
   .page-visa { background: var(--mint); display: grid; place-items: center; }
   .page-visa :global(.waves) { color: #A9D6BB; }
+  .page-id .glow { background: radial-gradient(28rem 22rem at 12% 88%, rgb(255 184 28 / .75), transparent 70%), radial-gradient(30rem 26rem at 88% 72%, color-mix(in srgb, var(--pick) 45%, transparent), transparent 70%); }
+  .page-visa .glow { background: radial-gradient(30rem 24rem at 82% 18%, rgb(143 123 232 / .5), transparent 70%), radial-gradient(26rem 24rem at 20% 78%, rgb(255 184 28 / .6), transparent 70%); }
+  .page-id :global(.back-rosette) { position: absolute; z-index: -1; width: 34rem; right: -9rem; bottom: -11rem; color: var(--pick); opacity: .6; }
+  .page-visa :global(.back-rosette) { position: absolute; z-index: -1; width: 30rem; left: -5rem; bottom: -3rem; color: var(--pick); opacity: .55; }
   /* The fold */
   .page-id::after, .page-visa::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 5rem; background: linear-gradient(to left, rgb(90 20 45 / .26), transparent); pointer-events: none; }
   .page-visa::after { inset: 0 auto 0 0; background: linear-gradient(to right, rgb(5 60 45 / .24), transparent); }
 
-  h1 { font-size: clamp(2.7rem, 7.2vw, 8.25rem); font-weight: 900; line-height: .94; letter-spacing: -.045em; }
-  .bn-line { font-size: clamp(1.4rem, 2.1vw, 2.1rem); font-weight: 700; margin-top: 1.1rem; }
+  h1 { font-size: clamp(3rem, 7.9vw, 8.75rem); line-height: 1.09; letter-spacing: -.028em; margin-top: -.1em; }
+  .bn-line { font-size: clamp(1.3rem, 1.7vw, 1.7rem); font-weight: 500; margin-top: 1.4rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .actions .btn { line-height: 1.3; }
-  .lede { font-size: clamp(1.05rem, 1.35vw, 1.3rem); max-width: 33em; margin-top: .75rem; }
-  fieldset { border: 0; padding: 0; margin: 2rem 0 1.75rem; }
-  legend { padding: 0; font-weight: 700; margin-bottom: .7rem; }
+  .lede { font-size: clamp(1rem, 1.15vw, 1.125rem); max-width: 32em; margin-top: .6rem; color: #35524A; }
+  .ask { width: 100%; max-width: 37rem; margin-top: 2rem; padding: 1.5rem; border-radius: 1.4rem; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+  legend { padding: 0; font: 400 1.55rem/1.25 var(--display); margin-bottom: .85rem; }
+  legend [lang='bn'] { font-size: 1rem; font-weight: 500; }
 
   .papers { position: relative; width: min(100%, 35rem); }
   .papers[hidden] { display: none; }
-  .visa { position: relative; overflow: hidden; background: #F6FBF7; padding: 1.75rem 1.9rem 3rem; rotate: -2.5deg; box-shadow: 0 1px 0 rgb(5 60 45 / .3), 0 18px 34px -18px rgb(5 60 45 / .55); isolation: isolate; }
-  .visa :global(.visa-rosette) { position: absolute; width: 25rem; right: -7.5rem; top: -4.5rem; color: var(--ink); opacity: .42; z-index: -1; }
+  .visa { position: relative; overflow: hidden; border-radius: 1.4rem; padding: 1.75rem 1.9rem 3rem; rotate: -2.5deg; isolation: isolate; }
+  .visa :global(.visa-rosette) { position: absolute; width: 25rem; right: -7.5rem; top: -4.5rem; color: var(--ink); opacity: .5; z-index: -1; }
   .visa header { padding: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; color: var(--ink); }
-  .visa header strong { font-size: clamp(1.7rem, 2.8vw, 2.6rem); font-weight: 850; letter-spacing: -.035em; line-height: 1; }
-  .visa header span { background: #F6FBF7; padding: 0 .35rem; font-size: .9rem; }
+  .visa header strong { font: 400 clamp(2rem, 3.2vw, 3rem)/1.05 var(--display); letter-spacing: -.02em; }
+  .visa header span { background: rgb(255 255 255 / .8); border-radius: .3rem; padding: 0 .45rem; font-size: .9rem; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: 1rem 2.5rem; margin: 2.25rem 0 0; }
   .wide { grid-column: 1 / -1; }
-  dt { font-size: .85rem; color: #3E5E53; }
-  dd { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  dt { font-size: .85rem; color: #2C4A40; }
+  dd { margin: 0; font-size: 1.15rem; font-weight: 600; }
 
   .pass { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 88%; margin: -1rem 0 0 auto; padding: 1rem 1.6rem; background: var(--gold); rotate: 2deg; mask: radial-gradient(circle .7rem at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle .7rem at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat; }
   .pass small { display: block; font-size: .85rem; }
-  .pass b { font-size: 1.7rem; font-weight: 850; line-height: 1.1; }
+  .pass b { font: 600 1.6rem/1.15 var(--font); }
   .pass svg { flex: 1; max-width: 9rem; }
 
   .stamp-wrap { position: absolute; right: -1.25rem; top: 27%; width: clamp(9rem, 14vw, 13rem); color: var(--ink); rotate: 13deg; mix-blend-mode: multiply; animation: press .42s cubic-bezier(.3, 0, .2, 1) .15s backwards; }
@@ -122,10 +136,17 @@ const mrz = (d: (typeof destinations)[number]) => {
     .passport { grid-template-columns: 1fr; min-height: 0; border-radius: 1.25rem; }
     .page { padding: 2rem 1.25rem; }
     .page-visa { padding: 3.25rem 1.5rem 6rem; }
-    h1 { font-size: clamp(2.5rem, 14vw, 6.25rem); }
+    h1 { font-size: clamp(2.9rem, 18vw, 7rem); }
+    .ask { margin-top: 1.6rem; padding: 1.15rem; }
+    .actions .btn { flex: 1 1 auto; text-align: center; }
+    .page-id :global(.back-rosette) { width: 25rem; right: -10rem; bottom: -4rem; }
+    .page-visa :global(.back-rosette) { width: 22rem; left: -7rem; bottom: 0; }
+    legend [lang='bn'] { display: block; margin: .1rem 0 0; }
+    .choices { gap: .45rem; }
+    .choices span { padding: .65rem .62rem; font-size: .95rem; }
     .page-id::after { inset: auto 0 0; width: auto; height: 3rem; background: linear-gradient(to top, rgb(90 20 45 / .24), transparent); }
     .page-visa::after { inset: 0 0 auto; width: auto; height: 3rem; background: linear-gradient(to bottom, rgb(5 60 45 / .22), transparent); }
-    .stamp-wrap { right: -.75rem; top: 47%; width: 8.25rem; }
+    .stamp-wrap { right: -.9rem; top: 57%; width: 7rem; }
     .visa { padding: 1.4rem 1.4rem 2.5rem; }
     .visa :global(.visa-rosette) { width: 17rem; right: -7rem; top: -5rem; }
   }

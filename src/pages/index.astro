@@ -1,6 +1,7 @@
 ---
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/anek-bangla/wght.css';
+import { Font } from 'astro:assets';
+import '@fontsource/hind-siliguri/400.css';
+import '@fontsource/hind-siliguri/500.css';
 import '@fontsource/b612-mono/latin-400.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -24,6 +25,8 @@ const description = 'One team for your visa application, air tickets, hotel book
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#07513F" />
+    <Font cssVariable="--display" preload />
+    <Font cssVariable="--font" preload={[{ weight: 400 }]} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -39,7 +42,7 @@ const description = 'One team for your visa application, air tickets, hotel book
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <div class="top"><Header /></div>
+    <Header />
     <main id="main">
       <div class="top"><Hero /></div>
       <Services />
