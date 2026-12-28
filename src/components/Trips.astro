@@ -5,8 +5,7 @@ import Rosette from './Rosette.astro';
 <section id="trips" class="band" aria-labelledby="trips-title">
   <div class="intro">
     <h2 id="trips-title">Routes to start from</h2>
-    <p>Each one includes visa help, tickets, hotel and a day plan. Change the length, the hotel or the whole order.</p>
-    <p lang="bn">পছন্দের রুট দিয়ে শুরু করুন। দিন, হোটেল, সবই বদলানো যাবে।</p>
+    <p lang="bn">প্রতিটিতে ভিসা, টিকিট, হোটেল আর দিনের প্ল্যান আছে। সবই বদলানো যাবে।</p>
   </div>
   <ul>
     {destinations.map((d) => (
@@ -30,7 +29,6 @@ import Rosette from './Rosette.astro';
 <style>
   .intro { max-width: 46rem; margin-bottom: 2.5rem; }
   .intro p { font-size: 1.2rem; margin-top: 1rem; }
-  .intro p + p { margin-top: .25rem; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { display: grid; grid-template-columns: 6rem 5fr 4fr auto; gap: 2rem; align-items: center; padding: 1.4rem 0; border-top: 1px solid #C9D6D0; }
   li :global(.trip-rosette) { width: 6rem; color: var(--ink); }

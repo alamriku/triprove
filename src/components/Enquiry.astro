@@ -8,8 +8,7 @@ const channel = business.whatsapp || !business.email ? 'WhatsApp' : 'email';
 <section id="enquire" class="enquire" aria-labelledby="enquire-title">
   <div class="side">
     <h2 id="enquire-title">Fill in your departure card</h2>
-    <p>It opens as a {channel} message you can read before sending. This site does not store what you type.</p>
-    <p lang="bn">বাংলা বা ইংরেজি, যেভাবে সুবিধা সেভাবে লিখুন।</p>
+    <p lang="bn">{channel} মেসেজ হিসেবে খুলবে, পাঠানোর আগে দেখে নিতে পারবেন। এই সাইট আপনার লেখা জমা রাখে না।</p>
   </div>
   <form data-whatsapp={business.whatsapp} data-email={business.email}>
     <Waves id="w-form" />
