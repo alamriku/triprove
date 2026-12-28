@@ -3,17 +3,33 @@ import { business } from '../config';
 import { whatsappLink } from '../lib/whatsapp';
 ---
 <footer>
-  <strong>{business.name}</strong>
-  <p>Visa processing, tickets, hotels and tour packages.</p>
-  <p lang="bn">ভিসা, টিকিট, হোটেল ও ট্যুর প্যাকেজ।</p>
-  {business.address && <p>{business.address}</p>}
-  {whatsappLink && <a href={whatsappLink}>WhatsApp</a>}
-  {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
-  <p class="end">© {new Date().getFullYear()} {business.name}</p>
+  <div class="about">
+    <strong>{business.name}</strong>
+    <p>Visa processing, tickets, hotels and tour packages.</p>
+    <p lang="bn">ভিসা, টিকিট, হোটেল ও ট্যুর প্যাকেজ।</p>
+    {business.address && <p>{business.address}</p>}
+    <p class="links">
+      {whatsappLink && <a href={whatsappLink}>WhatsApp</a>}
+      {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
+      <span>© {new Date().getFullYear()} {business.name}</span>
+    </p>
+  </div>
+  <a class="credit" href="https://kazibadrul.com" target="_blank" rel="noopener">
+    <span>Website made by</span>
+    <b>kazibadrul.com</b>
+  </a>
 </footer>
 <style>
-  footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 2rem; padding: 0 var(--gutter-wide) 2.5rem; background: var(--green); color: #fff; }
-  strong { font: 400 1.7rem/1 var(--display); letter-spacing: -.02em; }
-  .end { margin-left: auto; }
-  @media (max-width: 820px) { .end { margin-left: 0; } }
+  /* The 1px overlap hides a hairline that some zoom levels show above the footer. */
+  footer { position: relative; margin-top: -1px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2.5rem; padding: 0 var(--gutter-wide) 3rem; background: var(--green); color: #fff; }
+  strong { display: block; margin-bottom: .9rem; font: 400 2.2rem/1 var(--display); letter-spacing: -.02em; }
+  .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: .9rem; }
+  /* The boarding pass from the hero, used once more so the credit is the one bright thing down here. */
+  .credit { padding: 1.15rem 2.4rem 1.3rem; background: var(--gold); color: var(--ink-dark); text-decoration: none; rotate: -2deg; mask: radial-gradient(circle .7rem at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle .7rem at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat; transition: rotate .2s; }
+  .credit:hover { rotate: 0deg; }
+  .credit:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .credit:focus-visible { rotate: 0deg; mask: none; }
+  .credit span { display: block; font-weight: 500; }
+  .credit b { display: block; font: 400 clamp(2rem, 3.4vw, 3rem)/1.1 var(--display); letter-spacing: -.02em; }
+  @media (max-width: 820px) { .credit { width: 100%; text-align: center; } }
 </style>
